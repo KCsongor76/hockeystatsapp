@@ -1,34 +1,29 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { Routes, Route } from 'react-router-dom';
+import { RootLayout } from '@presentation/layouts/RootLayout';
+import { GamePage } from '@presentation/pages/GamePage';         // <--- Check this import
+import { SetupGamePage } from '@presentation/pages/game/SetupGamePage';
+import { SeederPage } from '@presentation/pages/admin/SeederPage';
+import {GameSummaryPage} from "@presentation/pages/game/GameSummaryPage.tsx";
+import {DashboardPage} from "@presentation/pages/DashboardPage.tsx";
 
 function App() {
-  const [count, setCount] = useState(0)
+    return (
+        <Routes>
+            <Route path="/" element={<RootLayout />}>
+                <Route index element={<DashboardPage />} />
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+                {/* 1. The Setup Page (Must be before dynamic ID) */}
+                <Route path="game/new" element={<SetupGamePage />} />
+
+                {/* 2. The Active Game Page (This is likely missing or incorrect) */}
+                <Route path="game/:gameId" element={<GamePage />} />
+
+                <Route path="game/:gameId/summary" element={<GameSummaryPage />} />
+
+                <Route path="admin/seed" element={<SeederPage />} />
+            </Route>
+        </Routes>
+    );
 }
 
-export default App
+export default App;

@@ -24,8 +24,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"],
-
   "baseUrl": ".",
   "paths": {
     "@core/*": ["src/core/*"],
@@ -33,4 +31,6 @@
     "@infrastructure/*": ["src/infrastructure/*"],
     "@presentation/*": ["src/presentation/*"]
   },
+  "include": ["src"]
+
 }
