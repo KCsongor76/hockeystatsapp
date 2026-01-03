@@ -1,16 +1,16 @@
 // src/core/domain/types.ts
 
-// 1. Branded IDs (Type Safety)
+// 1. Branded IDs
 export type PlayerId = string & { readonly __brand: unique symbol };
 export type TeamId = string & { readonly __brand: unique symbol };
 export type GameId = string & { readonly __brand: unique symbol };
 
-// Safe Casters
+// Safe Casters (Values)
 export const asPlayerId = (id: string) => id as PlayerId;
 export const asTeamId = (id: string) => id as TeamId;
 export const asGameId = (id: string) => id as GameId;
 
-// 2. Constants (Replaces Enums to satisfy erasableSyntaxOnly)
+// 2. Constants (Values)
 export const ActionType = {
     GOAL: "GOAL",
     SHOT: "SHOT",
@@ -19,7 +19,6 @@ export const ActionType = {
     PENALTY: "PENALTY"
 } as const;
 
-// This trick extracts the union type: "GOAL" | "SHOT" | ...
 export type ActionType = (typeof ActionType)[keyof typeof ActionType];
 
 export const Position = {
@@ -30,12 +29,20 @@ export const Position = {
 
 export type Position = (typeof Position)[keyof typeof Position];
 
-// 3. Interfaces
+// 3. Interfaces (Types)
+// --- Added missing IScore ---
+export interface IScore {
+    goals: number;
+    shots: number;
+    hits: number;
+    turnovers: number;
+}
+
 export interface IGameAction {
     id: string;
     type: ActionType;
     period: number;
-    time: string; // "MM:SS"
+    time: string;
     coordinates: { x: number; y: number };
     playerId: PlayerId;
     teamId: TeamId;
